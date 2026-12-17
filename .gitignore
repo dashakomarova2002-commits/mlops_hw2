@@ -1,0 +1,12 @@
+data/raw/*.csv
+data/processed/*.csv
+models/*.pkl
+mlruns/
+.dvc/cache/
+__pycache__/
+*.pyc
+.idea/
+venv/
+.venv/
+mlflow.db
+*.db

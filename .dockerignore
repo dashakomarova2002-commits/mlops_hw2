@@ -1,0 +1,12 @@
+.venv/
+mlruns/
+.dvc/
+data/
+metrics/
+feedback/
+.git/
+.idea/
+__pycache__/
+*.pyc
+*.db
+*.dvc

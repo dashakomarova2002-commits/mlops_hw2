@@ -1,0 +1,50 @@
+stages:
+  prepare:
+    cmd: set "PYTHONPATH=." && python src/prepare.py
+    deps:
+      - data/raw/train.csv
+      - data/raw/test.csv
+      - src/prepare.py
+      - src/features.py
+    params:
+      - split.test_size
+      - split.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/preprocessor.pkl
+
+  train:
+    cmd: set "PYTHONPATH=." && python src/train.py && python src/finalize.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/preprocessor.pkl
+      - src/train.py
+      - src/finalize.py
+    params:
+      - model.learning_rate
+      - model.max_iter
+      - model.max_leaf_nodes
+    outs:
+      - models/airline_model.pkl
+
+  evaluate:
+    cmd: set "PYTHONPATH=." && python src/evaluate.py
+    deps:
+      - models/airline_model.pkl
+      - data/processed/test.csv
+      - src/evaluate.py
+    metrics:
+      - metrics/eval.json:
+          cache: false
+
+  drift:
+    cmd: set "PYTHONPATH=." && python src/drift.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/drift.py
+    metrics:
+      - metrics/drift.json:
+          cache: false

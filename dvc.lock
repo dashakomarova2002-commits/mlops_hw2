@@ -1,0 +1,111 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: set "PYTHONPATH=." && python src/prepare.py
+    deps:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: e70c499bd30bc487549e887889a3e5c4
+      size: 3037688
+    - path: data/raw/train.csv
+      hash: md5
+      md5: d19e97608051335b21876964e5fbad26
+      size: 12193089
+    - path: src/features.py
+      hash: md5
+      md5: 36d418848b5fde7dc27f73d06d6c55ca
+      size: 2557
+    - path: src/prepare.py
+      hash: md5
+      md5: 7233ea484b0ef76a1a88e3a4759210ed
+      size: 2698
+    params:
+      params.yaml:
+        split.random_state: 42
+        split.test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 03a0a240cd5292289cc4c493072b4339
+      size: 3673525
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c2f4eb28d99ac1be3dafedaf780cb844
+      size: 15313871
+    - path: models/preprocessor.pkl
+      hash: md5
+      md5: 143197d6afd4a7c28d9dbf9520b0eb63
+      size: 3559
+  train:
+    cmd: set "PYTHONPATH=." && python src/train.py && python src/finalize.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 03a0a240cd5292289cc4c493072b4339
+      size: 3673525
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c2f4eb28d99ac1be3dafedaf780cb844
+      size: 15313871
+    - path: models/preprocessor.pkl
+      hash: md5
+      md5: 143197d6afd4a7c28d9dbf9520b0eb63
+      size: 3559
+    - path: src/finalize.py
+      hash: md5
+      md5: 692d49b7da2698e938b118fff504e1e7
+      size: 1039
+    - path: src/train.py
+      hash: md5
+      md5: f27d32e8b16df04fac6b63a1dfe2cbd3
+      size: 5297
+    params:
+      params.yaml:
+        model.learning_rate: 0.08138233922650512
+        model.max_iter: 689
+        model.max_leaf_nodes: 53
+    outs:
+    - path: models/airline_model.pkl
+      hash: md5
+      md5: 8e6c272b6500c35402993223c2c8b51d
+      size: 1161925
+  evaluate:
+    cmd: set "PYTHONPATH=." && python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 03a0a240cd5292289cc4c493072b4339
+      size: 3673525
+    - path: models/airline_model.pkl
+      hash: md5
+      md5: 8e6c272b6500c35402993223c2c8b51d
+      size: 1161925
+    - path: src/evaluate.py
+      hash: md5
+      md5: fea56cba09bc3d821181d9cdd760b51d
+      size: 1092
+    outs:
+    - path: metrics/eval.json
+      hash: md5
+      md5: e13b3ed02275c0d9da6f462bd232e28e
+      size: 176
+  drift:
+    cmd: set "PYTHONPATH=." && python src/drift.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 03a0a240cd5292289cc4c493072b4339
+      size: 3673525
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c2f4eb28d99ac1be3dafedaf780cb844
+      size: 15313871
+    - path: src/drift.py
+      hash: md5
+      md5: ebb59d61f889ac049de6ec8ce0f468f8
+      size: 2019
+    outs:
+    - path: metrics/drift.json
+      hash: md5
+      md5: 382b41e9c4659b5e454e63bc0b0aeaab
+      size: 1868
