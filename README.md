@@ -59,7 +59,6 @@ airline-mlops/
 ├── feedback/
 │   ├── feedback.csv            # request_id,timestamp,model_version,prediction,true_label
 │   └── features.jsonl          # Исходные признаки для последующего переобучения
-├── report/                     # LaTeX-отчёт и скриншоты ДЗ-2
 ├── dvc.yaml                    # Стадии пайплайна: prepare -> train -> evaluate -> drift
 ├── dvc.lock                    # Зафиксированные хэши стадий
 ├── params.yaml                 # Параметры split и гиперпараметры модели
