@@ -68,6 +68,7 @@ airline-mlops/
 ├── prometheus.yml              # Конфигурация скрейпинга /metrics
 ├── requirements.txt            # Зависимости для обучения/разработки
 ├── requirements-service.txt    # Минимальные зависимости для контейнера сервиса
+├── отчет_комарова.pdf
 └── README.md
 ```
 
